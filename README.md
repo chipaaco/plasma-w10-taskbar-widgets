@@ -6,9 +6,10 @@ Cinco applets para el panel de Plasma 6 con aspecto de **Windows 10**:
   KRunner. Pensado para ubicarse entre el lanzador de aplicaciones y el
   gestor de tareas con solo iconos.
 - **Task View** — botón con el icono
-  `format-line-spacing-triple-symbolic` de Breeze que muestra la
+  `virtual-desktops-symbolic` de Breeze que muestra la
   vista general de KWin (todos los escritorios virtuales y las ventanas
-  abiertas). Va al lado de **Search**.
+  abiertas). Su tooltip indica el escritorio virtual actual y la rueda del
+  mouse sobre el botón cambia de escritorio. Va al lado de **Search**.
 - **Search** y **Task View** incluyen una página **Icon** (experimental) en sus
   preferencias para elegir cualquier icono de Breeze sin recompilar el widget.
 - **Digital Clock** — reloj con la fecha al mismo tamaño que la hora, formato

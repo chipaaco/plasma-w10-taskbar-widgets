@@ -15,7 +15,7 @@
         "FormFactors": [
             "desktop"
         ],
-        "Icon": "format-line-spacing-triple-symbolic",
+        "Icon": "virtual-desktops-symbolic",
         "Id": "org.kde.windowsmodern.overview",
         "License": "GPL-2.0-or-later",
         "Name": "Task View (Windows Modern)",

@@ -22,7 +22,7 @@ KCMUtils.SimpleKCM {
     id: generalPage
 
     property string cfg_icon: Plasmoid.configuration.icon
-    readonly property string defaultIcon: "format-line-spacing-triple-symbolic"
+    readonly property string defaultIcon: "virtual-desktops-symbolic"
 
     function setIcon(name) {
         generalPage.cfg_icon = name || generalPage.defaultIcon;

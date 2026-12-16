@@ -8,7 +8,7 @@
   <group name="General">
     <entry name="icon" type="String">
       <label>Name of the Breeze icon used by the panel button.</label>
-      <default>format-line-spacing-triple-symbolic</default>
+      <default>virtual-desktops-symbolic</default>
     </entry>
   </group>
 </kcfg>

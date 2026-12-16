@@ -4,7 +4,8 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 
     Windows 10 style Task View button for the panel: shows KWin's overview
-    (all virtual desktops and open windows) on click.
+    (all virtual desktops and open windows) on click. The tooltip reports the
+    current virtual desktop and the mouse wheel switches between desktops.
 */
 
 import QtQuick
@@ -14,6 +15,7 @@ import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasma5support as Plasma5Support
 import org.kde.plasma.plasmoid
 import org.kde.kirigami as Kirigami
+import org.kde.taskmanager as TaskManager
 
 PlasmoidItem {
     id: root
@@ -26,12 +28,9 @@ PlasmoidItem {
     Plasmoid.title: i18nd("plasma_applet_org.kde.windowsmodern.overview", "Task view")
     Plasmoid.onActivated: root.showOverview()
 
-    // Configurable from the "Icon" page; the default keeps the layered
-    // windows look of the Windows 10 task view button.
-    readonly property string iconName: Plasmoid.configuration.icon || "format-line-spacing-triple-symbolic"
-
-    toolTipMainText: Plasmoid.title
-    toolTipSubText: i18nd("plasma_applet_org.kde.windowsmodern.overview", "Show the overview")
+    // Configurable from the "Icon" page; defaults to the Breeze virtual
+    // desktops glyph.
+    readonly property string iconName: Plasmoid.configuration.icon || "virtual-desktops-symbolic"
 
     // Match an icons-only task manager button: its length is the panel
     // thickness plus the icon spacing, so panel items keep uniform spacing.
@@ -51,6 +50,29 @@ PlasmoidItem {
     // both use the same cell dimensions and padding.
     Layout.fillWidth: root.vertical
     Layout.fillHeight: !root.vertical
+
+    readonly property int desktopCount: virtualDesktopInfo.numberOfDesktops
+    readonly property int currentDesktopIndex: root.desktopIndexFor(virtualDesktopInfo.currentDesktop)
+    readonly property string currentDesktopLabel: {
+        const index = root.currentDesktopIndex;
+        if (index < 0) {
+            return "";
+        }
+        const name = virtualDesktopInfo.desktopNames[index];
+        return name && name.length > 0
+                ? name
+                : i18nd("plasma_applet_org.kde.windowsmodern.overview", "Desktop %1", index + 1);
+    }
+    property int wheelDelta: 0
+
+    TaskManager.VirtualDesktopInfo {
+        id: virtualDesktopInfo
+    }
+
+    // The shell only wraps applets that use the compact representation, so
+    // the full-representation button provides its own tooltip.
+    toolTipMainText: root.currentDesktopLabel || Plasmoid.title
+    toolTipSubText: ""
 
     Plasma5Support.DataSource {
         id: executable
@@ -75,39 +97,100 @@ PlasmoidItem {
         executable.run("gdbus call --session --dest org.kde.kglobalaccel --object-path /component/kwin --method org.kde.kglobalaccel.Component.invokeShortcut Overview");
     }
 
-    MouseArea {
-        id: mouseArea
-        anchors.fill: parent
-        hoverEnabled: true
-        activeFocusOnTab: true
-
-        onClicked: root.showOverview()
-
-        Keys.onPressed: event => {
-            switch (event.key) {
-            case Qt.Key_Space:
-            case Qt.Key_Enter:
-            case Qt.Key_Return:
-            case Qt.Key_Select:
-                root.showOverview();
-                event.accepted = true;
-                break;
+    function desktopIndexFor(desktopId) {
+        const ids = virtualDesktopInfo.desktopIds;
+        for (let i = 0; i < ids.length; ++i) {
+            if (String(ids[i]) === String(desktopId)) {
+                return i;
             }
         }
+        return -1;
+    }
 
-        Accessible.name: root.toolTipMainText
-        Accessible.description: root.toolTipSubText
-        Accessible.role: Accessible.Button
+    function switchDesktop(offset) {
+        const count = root.desktopCount;
+        if (count < 2 || offset === 0 || root.currentDesktopIndex < 0) {
+            return;
+        }
 
-        Kirigami.Icon {
-            anchors.centerIn: parent
-            // Keep the glyph in line with the notifications button rather
-            // than with the larger application icons of the task manager.
-            width: Kirigami.Units.iconSizes.medium
-            height: width
-            roundToIconSize: false
-            source: root.iconName
-            active: mouseArea.containsMouse || mouseArea.containsPress
+        let target = root.currentDesktopIndex + offset;
+        if (virtualDesktopInfo.navigationWrappingAround) {
+            target = ((target % count) + count) % count;
+        } else {
+            target = Math.max(0, Math.min(count - 1, target));
+        }
+        if (target === root.currentDesktopIndex) {
+            return;
+        }
+
+        const desktopId = String(virtualDesktopInfo.desktopIds[target]);
+        // KWin exposes the current virtual desktop as a writable D-Bus property.
+        executable.run("gdbus call --session --dest org.kde.KWin --object-path /VirtualDesktopManager --method org.freedesktop.DBus.Properties.Set org.kde.KWin.VirtualDesktopManager current \"<'" + desktopId + "'>\"");
+    }
+
+    PlasmaCore.ToolTipArea {
+        id: toolTip
+        anchors.fill: parent
+        location: Plasmoid.location
+        mainText: root.toolTipMainText
+        subText: root.toolTipSubText
+        textFormat: Text.PlainText
+
+        MouseArea {
+            id: mouseArea
+            anchors.fill: parent
+            hoverEnabled: true
+            activeFocusOnTab: true
+
+            onClicked: root.showOverview()
+
+            onWheel: wheel => {
+                // One wheel notch is 120 units; accumulate for smooth trackpads.
+                root.wheelDelta += wheel.angleDelta.y || wheel.angleDelta.x;
+
+                let notches = 0;
+                while (root.wheelDelta >= 120) {
+                    root.wheelDelta -= 120;
+                    notches++;
+                }
+                while (root.wheelDelta <= -120) {
+                    root.wheelDelta += 120;
+                    notches--;
+                }
+
+                if (notches !== 0) {
+                    root.wheelDelta = 0;
+                    // Scrolling down goes to the next desktop, like the pager.
+                    root.switchDesktop(-notches);
+                }
+            }
+
+            Keys.onPressed: event => {
+                switch (event.key) {
+                case Qt.Key_Space:
+                case Qt.Key_Enter:
+                case Qt.Key_Return:
+                case Qt.Key_Select:
+                    root.showOverview();
+                    event.accepted = true;
+                    break;
+                }
+            }
+
+            Accessible.name: Plasmoid.title
+            Accessible.description: root.currentDesktopLabel
+            Accessible.role: Accessible.Button
+
+            Kirigami.Icon {
+                anchors.centerIn: parent
+                // Keep the glyph in line with the notifications button rather
+                // than with the larger application icons of the task manager.
+                width: Kirigami.Units.iconSizes.medium
+                height: width
+                roundToIconSize: false
+                source: root.iconName
+                active: mouseArea.containsMouse || mouseArea.containsPress
+            }
         }
     }
 }
