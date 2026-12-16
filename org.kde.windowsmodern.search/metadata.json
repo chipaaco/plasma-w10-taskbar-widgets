@@ -1,0 +1,27 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "jeysef@users.noreply.github.com",
+                "Name": "Jeysef"
+            }
+        ],
+        "BugReportUrl": "https://github.com/Jeysef/KDE-Windows-Modern/issues",
+        "Category": "Application Launchers",
+        "Description": "Windows 10 style search button. Opens KRunner on click.",
+        "Description[es]": "Botón de búsqueda al estilo Windows 10. Abre KRunner al hacer clic.",
+        "EnabledByDefault": true,
+        "FormFactors": [
+            "desktop"
+        ],
+        "Icon": "system-search-symbolic",
+        "Id": "org.kde.windowsmodern.search",
+        "License": "GPL-2.0-or-later",
+        "Name": "Search (Windows Modern)",
+        "Name[es]": "Buscar (Windows Modern)",
+        "Version": "1.0.0",
+        "Website": "https://github.com/Jeysef/KDE-Windows-Modern"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
