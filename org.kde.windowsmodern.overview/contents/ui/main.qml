@@ -128,69 +128,130 @@ PlasmoidItem {
         executable.run("gdbus call --session --dest org.kde.KWin --object-path /VirtualDesktopManager --method org.freedesktop.DBus.Properties.Set org.kde.KWin.VirtualDesktopManager current \"<'" + desktopId + "'>\"");
     }
 
-    PlasmaCore.ToolTipArea {
-        id: toolTip
-        anchors.fill: parent
+    Timer {
+        id: tooltipShowTimer
+        interval: Kirigami.Units.toolTipDelay
+        repeat: false
+        onTriggered: {
+            if (mouseArea.containsMouse) {
+                tooltipDialog.visible = true;
+            }
+        }
+    }
+
+    // A Dock-type window stays above the panel while KWin elevates docks
+    // during desktop switch animations, unlike a role-tooltip surface.
+    PlasmaCore.Dialog {
+        id: tooltipDialog
+        type: PlasmaCore.Dialog.Dock
+        flags: Qt.WindowDoesNotAcceptFocus
         location: Plasmoid.location
-        mainText: root.toolTipMainText
-        subText: root.toolTipSubText
-        textFormat: Text.PlainText
+        visualParent: root
+        visible: false
 
-        MouseArea {
-            id: mouseArea
-            anchors.fill: parent
-            hoverEnabled: true
-            activeFocusOnTab: true
+        mainItem: Item {
+            id: tooltipContent
+            implicitWidth: tooltipLayout.implicitWidth + Kirigami.Units.largeSpacing * 2
+            implicitHeight: tooltipLayout.implicitHeight + Kirigami.Units.largeSpacing * 2
+            width: implicitWidth
+            height: implicitHeight
 
-            onClicked: root.showOverview()
+            LayoutMirroring.enabled: Application.layoutDirection === Qt.RightToLeft
+            LayoutMirroring.childrenInherit: true
 
-            onWheel: wheel => {
-                // One wheel notch is 120 units; accumulate for smooth trackpads.
-                root.wheelDelta += wheel.angleDelta.y || wheel.angleDelta.x;
+            Kirigami.Theme.colorSet: Kirigami.Theme.Window
+            Kirigami.Theme.inherit: false
 
-                let notches = 0;
-                while (root.wheelDelta >= 120) {
-                    root.wheelDelta -= 120;
-                    notches++;
-                }
-                while (root.wheelDelta <= -120) {
-                    root.wheelDelta += 120;
-                    notches--;
-                }
-
-                if (notches !== 0) {
-                    root.wheelDelta = 0;
-                    // Scrolling down goes to the next desktop, like the pager.
-                    root.switchDesktop(-notches);
-                }
-            }
-
-            Keys.onPressed: event => {
-                switch (event.key) {
-                case Qt.Key_Space:
-                case Qt.Key_Enter:
-                case Qt.Key_Return:
-                case Qt.Key_Select:
-                    root.showOverview();
-                    event.accepted = true;
-                    break;
-                }
-            }
-
-            Accessible.name: Plasmoid.title
-            Accessible.description: root.currentDesktopLabel
-            Accessible.role: Accessible.Button
-
-            Kirigami.Icon {
+            RowLayout {
+                id: tooltipLayout
                 anchors.centerIn: parent
-                // Keep the glyph in line with the notifications button rather
-                // than with the larger application icons of the task manager.
-                width: Kirigami.Units.iconSizes.medium
-                height: width
-                roundToIconSize: false
-                source: root.iconName
-                active: mouseArea.containsMouse || mouseArea.containsPress
+                spacing: Kirigami.Units.gridUnit
+
+                ColumnLayout {
+                    Layout.maximumWidth: Kirigami.Units.gridUnit * 20
+                    spacing: 0
+
+                    Kirigami.Heading {
+                        level: 3
+                        Layout.fillWidth: true
+                        elide: Text.ElideRight
+                        wrapMode: Text.Wrap
+                        text: root.currentDesktopLabel
+                        textFormat: Text.PlainText
+                    }
+                }
             }
+        }
+    }
+
+    MouseArea {
+        id: mouseArea
+        anchors.fill: parent
+        hoverEnabled: true
+        activeFocusOnTab: true
+
+        onContainsMouseChanged: {
+            if (containsMouse) {
+                tooltipShowTimer.restart();
+            } else {
+                tooltipShowTimer.stop();
+                tooltipDialog.visible = false;
+            }
+        }
+
+        onPressed: {
+            tooltipShowTimer.stop();
+            tooltipDialog.visible = false;
+        }
+
+        onClicked: root.showOverview()
+
+        onWheel: wheel => {
+            // One wheel notch is 120 units; accumulate for smooth trackpads.
+            root.wheelDelta += wheel.angleDelta.y || wheel.angleDelta.x;
+
+            let notches = 0;
+            while (root.wheelDelta >= 120) {
+                root.wheelDelta -= 120;
+                notches++;
+            }
+            while (root.wheelDelta <= -120) {
+                root.wheelDelta += 120;
+                notches--;
+            }
+
+            if (notches !== 0) {
+                root.wheelDelta = 0;
+                // Scrolling down goes to the next desktop, like the pager.
+                root.switchDesktop(-notches);
+            }
+        }
+
+        Keys.onPressed: event => {
+            switch (event.key) {
+            case Qt.Key_Space:
+            case Qt.Key_Enter:
+            case Qt.Key_Return:
+            case Qt.Key_Select:
+                root.showOverview();
+                event.accepted = true;
+                break;
+            }
+        }
+
+        Accessible.name: Plasmoid.title
+        Accessible.description: root.currentDesktopLabel
+        Accessible.role: Accessible.Button
+
+        Kirigami.Icon {
+            anchors.centerIn: parent
+            // Keep the glyph in line with the notifications button rather
+            // than with the larger application icons of the task manager.
+            width: Kirigami.Units.iconSizes.medium
+            height: width
+            roundToIconSize: false
+            source: root.iconName
+            active: mouseArea.containsMouse || mouseArea.containsPress
         }
     }
 }
