@@ -15,20 +15,8 @@ restart_shell() {
 shopt -s nullglob
 zips=(packages/*.zip)
 if [ ${#zips[@]} -eq 0 ]; then
-    mkdir -p packages
-    for dir in org.kde.windowsmodern.*/; do
-        dir=${dir%/}
-        name=${dir#org.kde.windowsmodern.}
-        version=$(python3 -c \
-            'import json, sys; print(json.load(open(sys.argv[1]))["KPlugin"]["Version"])' \
-            "$dir/metadata.json")
-        zip -qr9 "packages/breeze-10-applets-$name-$version.zip" "$dir"
-    done
+    ./package.sh
     zips=(packages/*.zip)
-fi
-if [ ${#zips[@]} -eq 0 ]; then
-    echo "No applets found." >&2
-    exit 1
 fi
 
 for zip in "${zips[@]}"; do
