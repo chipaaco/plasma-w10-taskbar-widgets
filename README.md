@@ -1,6 +1,6 @@
-# breeze-10-applets
+# plasma-w10-taskbar-widgets
 
-Windows 10 style panel applets for Plasma 6.
+Breeze-style KDE Plasma panel widgets (Plasmoids) inspired by the Windows 10 taskbar.
 
 ![Desktop with the widgets](screenshot.webp)
 
