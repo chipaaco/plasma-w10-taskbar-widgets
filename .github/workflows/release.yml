@@ -1,0 +1,32 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build packages
+        run: |
+          mkdir -p dist
+          for dir in org.kde.windowsmodern.*/; do
+            dir=${dir%/}
+            name=${dir#org.kde.windowsmodern.}
+            version=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["KPlugin"]["Version"])' "$dir/metadata.json")
+            zip -qr9 "dist/breeze-10-applets-${name}-${version}.zip" "$dir"
+          done
+          ls -l dist
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: dist/*.zip

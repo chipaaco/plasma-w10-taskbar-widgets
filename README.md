@@ -15,11 +15,17 @@ Windows 10 style panel applets for Plasma 6.
 
 ## Install
 
+Download the zip for each applet from the
+[latest release](https://github.com/chipaaco/plasma-w10-taskbar-widgets/releases/latest)
+and install it:
+
 ```bash
-./install.sh
+kpackagetool6 -t Plasma/Applet -i breeze-10-applets-search-1.0.0.zip
 ```
 
 Then add the widgets from **Add Widgets** or **Edit Panel → Add Widgets**.
+
+From a clone, `./install.sh` builds the packages and installs them.
 
 Requirements: Plasma 6, `kpackagetool6`, `gdbus` and `fcitx5-remote`.
 
