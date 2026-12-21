@@ -1,7 +1,7 @@
 /*
-    SPDX-FileCopyrightText: 2026 Jeysef <jeysef@users.noreply.github.com>
+    SPDX-FileCopyrightText: 2026 Daniel Tossutti <169686750+chipaaco@users.noreply.github.com>
 
-    SPDX-License-Identifier: GPL-2.0-or-later
+    SPDX-License-Identifier: MIT
 
     Expanded representation following the structure of stock Plasma applets:
     a PlasmoidHeading with title, configure and pin actions, and a list of

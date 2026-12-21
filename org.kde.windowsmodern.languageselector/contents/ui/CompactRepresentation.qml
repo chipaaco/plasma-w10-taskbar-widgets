@@ -1,7 +1,7 @@
 /*
-    SPDX-FileCopyrightText: 2026 Jeysef <jeysef@users.noreply.github.com>
+    SPDX-FileCopyrightText: 2026 Daniel Tossutti <169686750+chipaaco@users.noreply.github.com>
 
-    SPDX-License-Identifier: GPL-2.0-or-later
+    SPDX-License-Identifier: MIT
 
     Windows 10 style compact representation: only a centered uppercase
     language label, using the system font and filling the panel thickness.

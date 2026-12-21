@@ -5,9 +5,13 @@
             {
                 "Email": "jeysef@users.noreply.github.com",
                 "Name": "Jeysef"
+            },
+            {
+                "Email": "169686750+chipaaco@users.noreply.github.com",
+                "Name": "Daniel Tossutti"
             }
         ],
-        "BugReportUrl": "https://github.com/Jeysef/KDE-Windows-Modern/issues",
+        "BugReportUrl": "https://github.com/chipaaco/plasma-w10-taskbar-widgets/issues",
         "Category": "Date and Time",
         "Description": "Windows 10 style digital clock with the standard Plasma calendar popup for Plasma 6.",
         "EnabledByDefault": true,
@@ -19,7 +23,7 @@
         "License": "GPL-3.0-or-later",
         "Name": "Digital Clock (Windows Modern)",
         "Version": "1.2.5",
-        "Website": "https://github.com/Jeysef/KDE-Windows-Modern"
+        "Website": "https://github.com/chipaaco/plasma-w10-taskbar-widgets"
     },
     "X-Plasma-API-Minimum-Version": "6.0",
     "X-Plasma-Provides": [

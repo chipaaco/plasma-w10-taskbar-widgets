@@ -33,8 +33,14 @@ Requirements: Plasma 6, `kpackagetool6`, `gdbus` and `fcitx5-remote`.
 
 ## Credits
 
-Based on **KDE-Windows-Modern** by **Jeysef**
-(<https://github.com/Jeysef/KDE-Windows-Modern>). The clock popup is a port of
+**Digital Clock** is based on **KDE-Windows-Modern** by **Jeysef**
+(<https://github.com/Jeysef/KDE-Windows-Modern>), and its popup is a port of
 `CalendarView.qml` from `plasma-workspace`.
 
-License: **GPL-3.0-or-later**. See [LICENSE](LICENSE).
+## License
+
+Search, Task View and Language Selector are **MIT** licensed. See
+[LICENSE](LICENSE).
+
+Digital Clock is **GPL-3.0-or-later**. See
+[org.kde.windowsmodern.digitalclock/LICENSE](org.kde.windowsmodern.digitalclock/LICENSE).

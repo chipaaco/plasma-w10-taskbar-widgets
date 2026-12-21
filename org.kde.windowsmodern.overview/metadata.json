@@ -3,11 +3,11 @@
     "KPlugin": {
         "Authors": [
             {
-                "Email": "jeysef@users.noreply.github.com",
-                "Name": "Jeysef"
+                "Email": "169686750+chipaaco@users.noreply.github.com",
+                "Name": "Daniel Tossutti"
             }
         ],
-        "BugReportUrl": "https://github.com/Jeysef/KDE-Windows-Modern/issues",
+        "BugReportUrl": "https://github.com/chipaaco/plasma-w10-taskbar-widgets/issues",
         "Category": "Windows and Tasks",
         "Description": "Windows 10 style Task View button. Shows KWin's overview on click.",
         "EnabledByDefault": true,
@@ -16,10 +16,10 @@
         ],
         "Icon": "virtual-desktops-symbolic",
         "Id": "org.kde.windowsmodern.overview",
-        "License": "GPL-3.0-or-later",
+        "License": "MIT",
         "Name": "Task View (Windows Modern)",
         "Version": "1.0.0",
-        "Website": "https://github.com/Jeysef/KDE-Windows-Modern"
+        "Website": "https://github.com/chipaaco/plasma-w10-taskbar-widgets"
     },
     "X-Plasma-API-Minimum-Version": "6.0"
 }
