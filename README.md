@@ -25,9 +25,9 @@ kpackagetool6 -t Plasma/Applet -i breeze-10-applets-search-1.0.0.zip
 
 Then add the widgets from **Add Widgets** or **Edit Panel → Add Widgets**.
 
-To build the release zips locally, run `./package.sh`; they are written to
-`packages/` and can be attached to a GitHub Release. `./install.sh` builds and
-installs them in one step.
+The release zips are kept in `packages/`; run `./package.sh` to rebuild them.
+Pushing a `v*` tag publishes those zips as a GitHub Release.
+`./install.sh` builds and installs them in one step.
 
 Requirements: Plasma 6, `kpackagetool6`, `gdbus` and `fcitx5-remote`.
 
@@ -37,4 +37,4 @@ Based on **KDE-Windows-Modern** by **Jeysef**
 (<https://github.com/Jeysef/KDE-Windows-Modern>). The clock popup is a port of
 `CalendarView.qml` from `plasma-workspace`.
 
-License: **GPL-2.0-or-later**. See [LICENSE](LICENSE).
+License: **GPL-3.0-or-later**. See [LICENSE](LICENSE).

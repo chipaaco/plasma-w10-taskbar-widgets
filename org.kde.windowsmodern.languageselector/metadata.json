@@ -16,7 +16,7 @@
         ],
         "Icon": "input-keyboard",
         "Id": "org.kde.windowsmodern.languageselector",
-        "License": "GPL-2.0-or-later",
+        "License": "GPL-3.0-or-later",
         "Name": "Language Selector (Windows Modern)",
         "Version": "1.0.0",
         "Website": "https://github.com/Jeysef/KDE-Windows-Modern"
