@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# breeze-10-applets — instala el código fuente en tu sesión para desarrollo.
+# breeze-10-applets — installs the source code into your session for development.
 set -euo pipefail
 cd "$(dirname "$(readlink -f "$0")")"
 
@@ -19,4 +19,4 @@ else
     kquitapp6 plasmashell 2>/dev/null || true
     kstart plasmashell >/dev/null 2>&1 &
 fi
-echo "Listo. Código fuente instalado y plasmashell reiniciado."
+echo "Done. Source code installed and plasmashell restarted."

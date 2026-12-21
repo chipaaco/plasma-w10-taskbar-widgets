@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# breeze-10-applets — instala los applets empaquetados en Plasma 6.
+# breeze-10-applets — installs the packaged applets into Plasma 6.
 set -euo pipefail
 cd "$(dirname "$(readlink -f "$0")")"
 
@@ -15,7 +15,7 @@ restart_shell() {
 shopt -s nullglob
 zips=(packages/*.zip)
 if [ ${#zips[@]} -eq 0 ]; then
-    echo "No hay paquetes en packages/." >&2
+    echo "No packages found in packages/." >&2
     exit 1
 fi
 
@@ -32,4 +32,4 @@ for zip in "${zips[@]}"; do
 done
 
 restart_shell
-echo "Listo. Buscá los applets en Agregar widgets."
+echo "Done. Find the applets in Add Widgets."

@@ -10,7 +10,6 @@
         "BugReportUrl": "https://github.com/Jeysef/KDE-Windows-Modern/issues",
         "Category": "Windows and Tasks",
         "Description": "Windows 10 style Task View button. Shows KWin's overview on click.",
-        "Description[es]": "Botón de vista de tareas al estilo Windows 10. Muestra la vista general de KWin al hacer clic.",
         "EnabledByDefault": true,
         "FormFactors": [
             "desktop"
@@ -19,7 +18,6 @@
         "Id": "org.kde.windowsmodern.overview",
         "License": "GPL-2.0-or-later",
         "Name": "Task View (Windows Modern)",
-        "Name[es]": "Vista de tareas (Windows Modern)",
         "Version": "1.0.0",
         "Website": "https://github.com/Jeysef/KDE-Windows-Modern"
     },

@@ -6,13 +6,9 @@
   <kcfgfile name=""/>
 
   <group name="General">
-    <entry name="lineOffset" type="int">
-      <label>Distance in pixels between the panel edge and the show-desktop line.</label>
-      <default>6</default>
-    </entry>
-    <entry name="edgeColor" type="string">
-      <label>Color of the show-desktop line. Empty = theme text color.</label>
-      <default></default>
+    <entry name="pin" type="Bool">
+      <label>Whether the popup should remain open when another window is activated</label>
+      <default>false</default>
     </entry>
   </group>
 </kcfg>
