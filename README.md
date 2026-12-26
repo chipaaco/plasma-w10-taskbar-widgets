@@ -16,10 +16,13 @@ Breeze-style KDE Plasma panel widgets (Plasmoids) inspired by the Windows 10 tas
 ## Custom icon theme
 
 The [`breeze-custom/`](breeze-custom/) folder contains a reproducible Breeze-derived
-icon theme that replaces only the full trash icon (`user-trash-full`); the empty
-trash icon remains Breeze's original. See
+icon theme that replaces both trash icons with matching custom artwork: the full
+bin with its lid open (`user-trash-full`) and the empty bin with the same lid
+closed on top (`user-trash`), using the same visible dimensions. See
 [`breeze-custom/README.md`](breeze-custom/README.md) for before/after images,
 the build and verification scripts, and installation instructions.
+
+![Before and after the empty trash icon](breeze-custom/docs/before-after-empty-512.png)
 
 ![Before and after the full trash icon](breeze-custom/docs/before-after-full-512.png)
 
