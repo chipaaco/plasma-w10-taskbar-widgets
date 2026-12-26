@@ -13,6 +13,16 @@ Breeze-style KDE Plasma panel widgets (Plasmoids) inspired by the Windows 10 tas
 - **Digital Clock** — clock with date and Plasma's calendar popup.
 - **Language Selector** — taskbar language indicator synced with Fcitx 5. Scroll to cycle input methods and click to pick one.
 
+## Custom icon theme
+
+The [`breeze-custom/`](breeze-custom/) folder contains a reproducible Breeze-derived
+icon theme that replaces only the full trash icon (`user-trash-full`); the empty
+trash icon remains Breeze's original. See
+[`breeze-custom/README.md`](breeze-custom/README.md) for before/after images,
+the build and verification scripts, and installation instructions.
+
+![Before and after the full trash icon](breeze-custom/docs/before-after-full-512.png)
+
 ## Install
 
 Download the zip for each applet from the
